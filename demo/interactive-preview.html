@@ -1,0 +1,356 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PageForge Local interactive preview</title><style>:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;color:#edf5f7;background:#10171c;--ink:#b5cbd4;--accent:#9bf0d1;--line:#31434d}
+*{box-sizing:border-box}
+body{margin:0;min-width:255px} header,footer{padding:16px} main{padding:0 12px}
+.eyebrow{color:var(--accent);font-size:.72rem;letter-spacing:.12em;font-weight:700}
+h1{margin:.18em 0;font-size:1.75rem} h2{font-size:1.05rem;margin:0 0 .6em}
+p{margin:.35em 0;color:var(--ink)} section{margin:0 0 10px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#17232c}
+label{display:block;margin-top:9px;font-size:.85rem;color:var(--ink);font-weight:650}
+input,select,textarea,button{font:inherit;border:1px solid var(--line);border-radius:7px;padding:8px;color:inherit;background:#0e1820}
+input,select,textarea{width:100%;margin:3px 0 4px} textarea{resize:vertical} button{cursor:pointer;font-weight:660}
+button:is(:hover,:focus-visible){border-color:var(--accent)} button:disabled{opacity:.46;cursor:default}
+#scan,#preview,#apply{color:#092018;background:var(--accent);border-color:var(--accent)}
+.examples,.bar{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 9px}.examples button{font-size:.78rem;padding:4px 8px}
+pre{background:#0c141a;padding:8px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.77rem}
+.hint,footer{font-size:.78rem;color:var(--ink)} #status{min-height:2lh;font-size:.85rem} #status.bad{color:#ffb9b0}
+
+.demo-layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);min-height:100vh}.demo-layout iframe{display:block;width:100%;height:100%;min-height:650px;border:0;background:white}.preview-label{display:block;margin:12px 16px;color:#9bf0d1;font-weight:650}@media(max-width:650px){.demo-layout{display:flex;flex-direction:column}.demo-layout iframe{height:450px;min-height:450px;order:-1}}</style><body><div class="demo-layout"><div><strong class="preview-label">Interactive preview · practice page only</strong>
+<header><p class="eyebrow">SONAPSE × SUPERMIX INSPIRED</p><h1>PageForge Local</h1><p>Inspect and edit the active page. Nothing leaves Chrome.</p></header>
+<main>
+<section aria-labelledby="target-title">
+<h2 id="target-title">1. Pick a target</h2>
+<button id="scan" type="button">Scan this page</button>
+<label for="filter">Filter elements</label><input id="filter" placeholder="Try h1 or headline" autocomplete="off">
+<label for="target">Element</label><select id="target" aria-describedby="target-help"><option value="">Scan a page first</option></select>
+<p id="target-help" class="hint">Up to 180 elements. Forms and interactive controls are excluded.</p>
+<details><summary>Computed styles</summary><pre id="computed">Select an element.</pre></details>
+</section>
+<section aria-labelledby="instruction-title">
+<h2 id="instruction-title">2. Describe the edit</h2>
+<label for="mode">Input mode</label><select id="mode"><option value="prompt">Prompt (local model)</option><option value="css">CSS declarations</option></select>
+<label for="prompt">Request</label><textarea id="prompt" rows="3" maxlength="640" placeholder="Rename the heading to &quot;Hello&quot;"></textarea>
+<div class="examples" aria-label="Examples">
+<button type="button" data-prompt='rename heading to "Hello"'>Text</button>
+<button type="button" data-prompt="turn headline purple">Colour</button>
+<button type="button" data-prompt='insert a paragraph "Welcome"'>Add</button>
+<button type="button" data-prompt="hide this section">Hide</button>
+<button type="button" data-prompt="move up">Move</button>
+</div>
+<button id="preview" type="button">Preview change</button>
+</section>
+<section aria-labelledby="review-title">
+<h2 id="review-title">3. Review and apply</h2>
+<pre id="preview-data">No staged change.</pre>
+<div class="bar"><button id="apply" type="button" disabled>Apply</button><button id="undo" type="button" disabled>Undo</button><button id="export" type="button" disabled>Export JSON</button></div>
+<p id="status" role="status" aria-live="polite">Open a supported page and click the extension icon.</p>
+</section>
+</main>
+<footer>Offline • local preview edits only • refresh to discard changes</footer>
+</div><iframe title="Practice page" sandbox="allow-same-origin" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;PageForge Sandbox&lt;/title&gt;
+&lt;style&gt;body{font:18px system-ui;max-width:38rem;margin:4rem auto;padding:1rem;color:#17242d}h1{color:#264966}section{border:1px solid #bbb;border-radius:12px;padding:1rem;margin-top:1rem}label{display:block}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;h1 id=&quot;headline&quot;&gt;A page you can reshape&lt;/h1&gt;
+&lt;p id=&quot;intro&quot;&gt;Pick this paragraph or the heading and try a change in PageForge.&lt;/p&gt;
+&lt;section id=&quot;cards&quot;&gt;&lt;h2&gt;Editable content&lt;/h2&gt;&lt;p id=&quot;card1&quot;&gt;First card.&lt;/p&gt;&lt;p id=&quot;card2&quot;&gt;Second card.&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;Protected form&lt;/h2&gt;&lt;form&gt;&lt;label&gt;Example input &lt;input placeholder=&quot;Excluded from scans&quot;&gt;&lt;/label&gt;&lt;button type=&quot;button&quot;&gt;Excluded action&lt;/button&gt;&lt;/form&gt;&lt;/section&gt;
+&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe></div><script>const tags = ['p','h2','h3','span','div','strong','em','small','li'];
+const corpus = {
+  inspect:['inspect this element','show current styles','read computed properties','show me the page structure','inspect selected heading','what is this element'],
+  text:['rename title to','replace headline with','rewrite the paragraph','set heading text to','change text to','edit the copy','rename heading to','update label text'],
+  style:['turn headline purple','change color to red','make the text blue','make heading bigger','set font size to 24px','change background to white','make this bold','add more padding','give this rounded corners','style this element'],
+  hide:['hide this section','hide selected item','make this invisible','hide banner','remove from view','hide this'],
+  insert:['insert a paragraph','add a heading','append a paragraph','insert an element','add a text block','append a new heading'],
+  move:['move up','move down','move this up','shift down','reorder this item','move section down'],
+  unsupported:['run javascript','click purchase button','submit this form','find my password','send this elsewhere','log in to my account','go to another website','download the file','modify all pages','show session cookies','change script','delete everything','make it']
+};
+const words = s => (s.toLowerCase().replace(/"[^"]*"|“[^”]*”|'[^']*'/g,' ').match(/[a-z]+|\d+/g)||[]).slice(0,64);
+const vocab = [...new Set(Object.values(corpus).flat().flatMap(words))];
+const dict = new Map(vocab.map((w,i)=>[w,i]));
+const labels = Object.keys(corpus);
+const vector = s => [...new Set(words(s))].filter(w=>dict.has(w)).map(w=>dict.get(w));
+const weights = labels.map(()=>new Float64Array(vocab.length+1));
+const training = labels.flatMap((l,k)=>corpus[l].map(s=>[vector(s),k]));
+function scores(x){
+  let z=weights.map(w=>w[0]+x.reduce((sum,i)=>sum+w[i+1],0));
+  const max=Math.max(...z);z=z.map(n=>Math.exp(n-max));const sum=z.reduce((a,b)=>a+b,0);
+  return z.map(n=>n/sum);
+}
+for(let step=0;step<260;step++){
+  for(const [x,y] of training){
+    const p=scores(x);
+    weights.forEach((w,k)=>{const d=.055*((k===y?1:0)-p[k]);w[0]+=d;for(const i of x)w[i+1]+=d;});
+  }
+}
+function classify(input){
+  const x=vector(input); const ranked=scores(x).map((p,i)=>({p,intent:labels[i]})).sort((a,b)=>b.p-a.p);
+  const best=ranked[0];
+  return {intent:x.length&&best.p>=.36 ? best.intent:'unsupported',confidence:Number(best.p.toFixed(3)),margin:Number((best.p-ranked[1].p).toFixed(3))};
+}
+const length = /^(?:0|(?:\d{1,3}(?:\.\d{1,2})?)(?:px|rem|em|%))$/;
+const color = /^(?:#[\da-f]{3}(?:[\da-f]{1}|[\da-f]{3}|[\da-f]{5})?|[a-z]{3,22}|rgba?\([\d.,% /]{3,30}\)|hsla?\([\d.,% /-]{3,34}\))$/i;
+function validStyle(property,value){
+  if(typeof value!=='string'||value.length>64||/!|[{};\\]|url\s*\(/i.test(value))return false;
+  if(['color','background-color','border-color'].includes(property))return color.test(value);
+  if(['font-size','padding','margin','border-radius','border-width','gap','letter-spacing','max-width','width'].includes(property))return value.split(' ').every(v=>length.test(v)) && value.split(' ').length<=4;
+  if(property==='font-weight')return /^(normal|bold|[1-9]00)$/.test(value);
+  if(property==='text-align')return /^(left|right|center|justify|start|end)$/.test(value);
+  if(property==='border-style')return /^(none|solid|dashed|dotted)$/.test(value);
+  return false;
+}
+function parseStyles(input){
+  if(typeof input!=='string'||input.length>640)throw Error('Enter up to 640 characters of CSS declarations.');
+  const out=Object.create(null);
+  for(const item of input.split(';').filter(x=>x.trim())){
+    const j=item.indexOf(':');if(j<0)throw Error('Use property: value.');
+    const key=item.slice(0,j).trim().toLowerCase(), value=item.slice(j+1).trim().toLowerCase();
+    if(!validStyle(key,value))throw Error('Unsupported CSS property or value: '+key);
+    out[key]=value;
+  }
+  if(!Object.keys(out).length||Object.keys(out).length>8)throw Error('Enter 1 to 8 supported properties.');
+  return {...out};
+}
+function validate(p){
+  if(!p||typeof p!=='object'||typeof p.id!=='string'||!/^n[1-9]\d{0,7}$/.test(p.id))throw Error('Pick an element first.');
+  switch(p.op){
+    case 'text': case 'insert':
+      if(typeof p.value!=='string'||p.value.length<1||p.value.length>500)throw Error('Enter 1 to 500 characters of plain text.');
+      if(p.op==='insert'&&!tags.includes(p.tag))throw Error('Unsupported HTML element.');
+      break;
+    case 'style':
+      if(!p.styles||typeof p.styles!=='object'||Array.isArray(p.styles))throw Error('No styles found.');
+      if(Object.keys(p.styles).length===0||Object.keys(p.styles).length>8||Object.entries(p.styles).some(([k,v])=>!validStyle(k,v)))throw Error('Style contains an unsupported property or value.');
+      break;
+    case 'hide': break;
+    case 'move': if(!['up','down'].includes(p.direction))throw Error('Move up or down only.');break;
+    default: throw Error('Unsupported action.');
+  }
+  return p;
+}
+function styleFrom(input){
+  const v=input.toLowerCase();
+  if(v.includes(':')) return parseStyles(input);
+  const out={};
+  const size=v.match(/(?:font(?: size)?|text|size).*?\b(\d{1,3}(?:\.\d+)?)\s*(px|rem|em|%)/);
+  if(size)out['font-size']=size[1]+size[2];
+  const pad=v.match(/\b(padding|margin|gap|border-radius)\s*(?:to|of)?\s*(\d+(?:\.\d+)?(?:px|rem|em|%))/);
+  if(pad)out[pad[1]]=pad[2];
+  if(/\bbold\b/.test(v))out['font-weight']='bold';
+  if(/\bcenter(?:ed)?\b/.test(v))out['text-align']='center';
+  const c=v.match(/(?:#[\da-f]{3,8}\b|\b(?:black|white|navy|purple|rebeccapurple|red|green|blue|teal|orange|yellow|pink|gray|grey|transparent|tomato|coral|indigo|gold|lime)\b)/);
+  if(c)out[/\bbackground\b/.test(v)?'background-color':'color']=c[0];
+  if(!Object.keys(out).length)throw Error('Specify a supported color or size, or use CSS mode.');
+  return out;
+}
+function plan(input,target,mode='prompt'){
+  input=String(input).trim();
+  if(input.length>640) return {error:'Keep requests under 640 characters.'};
+  const intent=mode==='css'?{intent:'style',confidence:null,margin:null}:classify(input);
+  try{
+    if(intent.intent==='unsupported'||/\b(?:javascript|password|cookie|buy now|purchase|submit|send to)\b/i.test(input.replace(/"[^"]*"|“[^”]*”|'[^']*'/g,'')))throw Error('That request is outside the local editor. Try an example or CSS mode.');
+    if(intent.intent==='inspect')return {...intent,inspect:true};
+    if(!target)throw Error('Pick an element first.');
+    const q=input.match(/"([^"]*)"|“([^”]*)”|'([^']*)'/);
+    const value=q?.slice(1).find(x=>x!==undefined);
+    const id=target.id;
+    const op=intent.intent;
+    let patch={op,id};
+    if(op==='style')patch.styles=mode==='css'?parseStyles(input):styleFrom(input);
+    if(op==='text'||op==='insert'){
+      if(!value)throw Error('Put the exact new text inside quotation marks.');
+      patch.value=value;
+    }
+    if(op==='insert')patch.tag=/\b(?:heading|h2)\b/i.test(input)?'h2':/\b(?:span|inline)\b/i.test(input)?'span':'p';
+    if(op==='move') patch.direction=/\bdown\b/i.test(input)?'down':/\bup\b/i.test(input)?'up':'';
+    return {...intent,patch:validate(patch)};
+  }catch(e){return {...intent,error:e.message};}
+}
+function createBridge(doc,win){
+  const supported='h1,h2,h3,h4,h5,h6,p,span,div,main,section,article,header,footer,aside,figure,figcaption,ul,ol,li,blockquote,pre,code,strong,em,small';
+  const ignored='form,input,select,textarea,button,[contenteditable],[role="textbox"],[role="combobox"],[role="dialog"],iframe,script,style,nav,a,[role="link"],[role="button"],[aria-hidden="true"]';
+  const ids=new WeakMap(), nodes=new Map(), history=[];
+  let index=0;
+  const allowed=e=>e?.isConnected&&e.ownerDocument===doc&&e.namespaceURI==='http://www.w3.org/1999/xhtml'&&!e.localName.includes('-')&&e.matches(supported)&&!e.closest(ignored);
+  function key(e){ if(!ids.has(e)){ids.set(e,'n'+(++index));nodes.set(ids.get(e),e);}return ids.get(e);}
+  function lookup(id){const e=nodes.get(id);if(!allowed(e))throw Error('This element is stale or no longer editable. Scan again.');return e;}
+  function short(s){return (s||'').replace(/\s+/g,' ').trim().slice(0,75);}
+  function path(e){
+    const out=[];
+    while(e?.parentElement&&out.length<10){
+      const tag=e.localName;
+      const i=[...e.parentElement.children].filter(x=>x.localName===tag).indexOf(e)+1;
+      out.unshift(tag+':nth-of-type('+i+')'); if(e.parentElement===doc.body){out.unshift('body');break;}
+      e=e.parentElement;
+    }
+    return out.join(' > ');
+  }
+  function label(e){return short([...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue).join(' '))||short(e.getAttribute('aria-label'))||short(e.id)||'<'+e.localName+'>';}
+  function token(e){return {path:path(e),label:label(e),tag:e.localName};}
+  function scan(){
+    for(const [id,e] of nodes)if(!e.isConnected)nodes.delete(id);
+    const candidates=[...doc.querySelectorAll(supported)].filter(allowed).slice(0,180);
+    return {targets:candidates.map(e=>({id:key(e),tag:e.localName,label:label(e)})),undo:history.length};
+  }
+  function inspect(id) {
+    const e=lookup(id), s=win.getComputedStyle(e);
+    const styles=Object.fromEntries(['color','background-color','font-size','font-weight','padding','margin','display','border-radius','text-align'].map(k=>[k,s.getPropertyValue(k)]));
+    return {...token(e),styles};
+  }
+  function apply(p){
+    validate(p);const e=lookup(p.id), mark=token(e), beforeParent=e.parentElement;
+    if(!p.guard||p.guard.path!==mark.path||p.guard.label!==mark.label||p.guard.tag!==mark.tag)throw Error('Page changed after preview. Inspect and preview again.');
+    let undo;
+    if(p.op==='style'||p.op==='hide'){
+      const styles=p.op==='hide'?{'display':'none'}:p.styles;
+      if(p.op==='style'&&Object.entries(styles).some(([k,v])=>!win.CSS.supports(k,v)))throw Error('Chrome does not recognise one of those CSS values.');
+      const before=Object.entries(styles).map(([k])=>[k,e.style.getPropertyValue(k),e.style.getPropertyPriority(k)]);
+      for(const [k,v] of Object.entries(styles))e.style.setProperty(k,v,p.op==='hide'?'important':'');
+      const after=before.map(([k])=>[k,e.style.getPropertyValue(k),e.style.getPropertyPriority(k)]);
+      undo=()=>{
+        if(!e.isConnected||after.some(([k,v,a])=>e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!==a))throw Error('The page changed this style; undo was stopped.');
+        for(const [k,v,a] of before)v?e.style.setProperty(k,v,a):e.style.removeProperty(k);
+      };
+    }else if(p.op==='text'){
+      if(e.childNodes.length>1||e.firstChild&&e.firstChild.nodeType!==3)throw Error('Pick a text-only element so nested markup is preserved.');
+      const hadNode=e.firstChild, old=hadNode?.nodeValue;
+      if(hadNode)hadNode.nodeValue=p.value;else e.append(doc.createTextNode(p.value));
+      const after=e.firstChild;
+      undo=()=>{if(!e.isConnected||e.childNodes.length!==1||e.firstChild!==after||after.nodeValue!==p.value)throw Error('The page changed this text; undo was stopped.');
+        if(hadNode)after.nodeValue=old;else after.remove();};
+    }else if(p.op==='insert'){
+      if(!beforeParent||!['body','main','section','article','div','header','footer','aside','li','blockquote','figure','ul','ol'].includes(beforeParent.localName))throw Error('Pick an element inside a normal content container.');
+      const list=['ul','ol'].includes(beforeParent.localName);
+      if(list!==(p.tag==='li'))throw Error('Do not insert non-list content in a list or list items outside a list.');
+      const made=doc.createElement(p.tag);made.textContent=p.value;e.after(made);
+      undo=()=>{if(made.parentElement!==beforeParent||made.textContent!==p.value||made.children.length)throw Error('The inserted element changed; undo was stopped.');made.remove();};
+    }else if(p.op==='move'){
+      const adjacent=p.direction==='up'?e.previousElementSibling:e.nextElementSibling;
+      if(!allowed(adjacent)||adjacent.parentElement!==beforeParent)throw Error('There is no editable sibling in that direction.');
+      const oldNext=e.nextSibling;
+      if(p.direction==='up')adjacent.before(e);else adjacent.after(e);
+      const newNext=e.nextSibling;
+      undo=()=>{if(e.parentElement!==beforeParent||e.nextSibling!==newNext||oldNext&&oldNext.parentNode!==beforeParent)throw Error('The page reordered this element; undo was stopped.');beforeParent.insertBefore(e,oldNext);};
+    }
+    history.push(undo);if(history.length>40)history.shift();
+    return {applied:true,undo:history.length,selector:mark.path};
+  }
+  return (action,payload={})=>{
+    if(action==='scan')return scan();
+    if(action==='inspect')return inspect(payload.id);
+    if(action==='apply')return apply(payload);
+    if(action==='undo'){
+      if(!history.length)throw Error('Nothing to undo in this page.');
+      history.at(-1)();history.pop();return {undone:true,undo:history.length};
+    }
+    throw Error('Unknown editor action.');
+  };
+}
+
+const frame=document.querySelector('iframe');
+function start(){
+  const fixtureBridge=createBridge(frame.contentDocument,frame.contentWindow);
+  globalThis.chrome={tabs:{query:async()=>[{id:1}],onActivated:{addListener:()=>{}}},scripting:{executeScript:async({files,args})=>{
+    if(files)return [{documentId:'sandbox'}];
+    try{return [{documentId:'sandbox',result:{ok:true,data:fixtureBridge(...args)}}];}
+    catch(e){return [{documentId:'sandbox',result:{ok:false,error:e.message}}];}
+  }}};
+  const $=id=>document.getElementById(id);
+const state={ctx:null,targets:[],target:'',pending:null,last:null,undo:0,busy:false};
+const message=(s,bad=false)=>{$('status').textContent=s;$('status').classList.toggle('bad',bad);};
+const actions=()=>{
+  $('scan').disabled=state.busy;
+  $('preview').disabled=state.busy||!state.ctx;
+  $('apply').disabled=state.busy||!state.pending;
+  $('undo').disabled=state.busy||!state.undo;
+  $('export').disabled=state.busy||!state.last;
+};
+const resetPreview=()=>{state.pending=null;$('preview-data').textContent='No staged change.';actions();};
+function err(e){return /Cannot access|not allowed|Missing host|Extension manifest/i.test(e.message)?'Activate PageForge from its toolbar icon on a regular web page, then scan again.':e.message;}
+const current=async()=>{const [tab]=await chrome.tabs.query({active:true,currentWindow:true});if(!tab?.id)throw Error('No active tab.');return tab.id;};
+function invoke(action,payload){
+  try{
+    if(typeof globalThis.__pageforgeBridge!=='function')throw Error('The page has changed. Scan again.');
+    return {ok:true,data:globalThis.__pageforgeBridge(action,payload)};
+  }catch(e){return {ok:false,error:String(e.message||e)};}
+}
+async function page(action,payload,ctx){
+  if(await current()!==ctx.tabId)throw Error('The active tab has changed. Switch back or scan the new page.');
+  const target={tabId:ctx.tabId};if(ctx.documentId)target.documentIds=[ctx.documentId];
+  const [response]=await chrome.scripting.executeScript({target,world:'ISOLATED',func:invoke,args:[action,payload]});
+  if(!response?.result?.ok)throw Error(response?.result?.error||'No response from the page. Scan again.');
+  return {data:response.result.data,documentId:response.documentId};
+}
+function renderTargets(){
+  const f=$('filter').value.toLowerCase().trim();
+  const items=state.targets.filter(x=>(x.tag+' '+x.label).toLowerCase().includes(f));
+  const list=$('target');list.replaceChildren(new Option(items.length?'Choose an element':'No matching elements',''));
+  for(const e of items)list.add(new Option('<'+e.tag+'> '+e.label,e.id));
+  if(items.some(x=>x.id===state.target))list.value=state.target;else if(state.target){state.target='';resetPreview();}
+}
+async function scan(){
+  resetPreview();state.last=null;$('computed').textContent='Select an element.';
+  const old=state.ctx;
+  state.ctx=null; state.undo=0; state.targets=[];
+  try{
+    const tabId=await current();
+    await chrome.scripting.executeScript({target:{tabId},world:'ISOLATED',files:['bridge.js']});
+    const {data,documentId}=await page('scan',{}, {tabId});
+    if(!documentId)throw Error('Chrome did not identify the page document.');
+    state.ctx={tabId,documentId};state.undo=data.undo;state.targets=data.targets;
+    if(old?.documentId!==documentId)state.target='';
+    message(data.targets.length?'Pick an element to inspect or edit.':'No supported elements found on this page.');
+  }finally{renderTargets();}
+}
+async function inspect(){
+  if(!state.target||!state.ctx){$('computed').textContent='Select an element.';return null;}
+  const {data}=await page('inspect',{id:state.target},state.ctx);
+  $('computed').textContent=JSON.stringify(data,null,2);
+  return data;
+}
+async function preview(){
+  resetPreview();
+  const target=state.targets.find(x=>x.id===state.target);
+  const result=plan($('prompt').value,target,$('mode').value);
+  if(result.error)throw Error(result.error);
+  const observed=await inspect();if(!observed)throw Error('Pick an element first.');
+  if(result.inspect){$('computed').parentElement.open=true;message('Computed styles refreshed.');return;}
+  const guard={path:observed.path,label:observed.label,tag:observed.tag};
+  const patch=result.patch; const old=patch.op==='style'?Object.fromEntries(Object.keys(patch.styles).filter(k=>k in observed.styles).map(k=>[k,observed.styles[k]])):patch.op==='hide'?{display:observed.styles.display}:patch.op==='text'?observed.label:null;
+  state.pending={patch,guard,context:state.ctx};
+  $('preview-data').textContent=JSON.stringify({target:observed.path,element:observed.label,before:old,proposed:patch,router:result.confidence===null?'CSS mode':{route:result.intent,score:result.confidence}},null,2);
+  message('Preview ready. The page has not changed.');
+}
+async function apply(){
+  if(!state.pending)return;
+  const {patch,guard,context}=state.pending;
+  const {data}=await page('apply',{...patch,guard},context);
+  state.undo=data.undo;state.last={format:'pageforge-patch/v1',selector:data.selector,operation:patch.op,...Object.fromEntries(Object.entries(patch).filter(([k])=>!['id','op'].includes(k)))};
+  state.pending=null;
+  $('preview-data').textContent=JSON.stringify(state.last,null,2);
+  message('Applied locally. Undo or export the patch below.');
+  await inspect().catch(()=>{});
+}
+async function undo(){
+  resetPreview();const {data}=await page('undo',{},state.ctx);state.undo=data.undo;state.last=null;
+  await inspect().catch(()=>{});message('Last change undone.');
+}
+function exportPatch(){
+  if(!state.last)return;
+  const file=new Blob([JSON.stringify(state.last,null,2)+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(file), link=document.createElement('a');
+  link.href=url;link.download='pageforge-patch.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  message('Exported a local JSON file.');
+}
+function run(fn){return async()=>{if(state.busy)return;state.busy=true;actions();try{await fn();}catch(e){message(err(e),true);}finally{state.busy=false;actions();}};}
+$('scan').onclick=run(scan);$('preview').onclick=run(preview);$('apply').onclick=run(apply);$('undo').onclick=run(undo);$('export').onclick=exportPatch;
+$('target').onchange=run(async()=>{state.target=$('target').value;resetPreview();await inspect();});
+$('filter').oninput=renderTargets;$('mode').onchange=resetPreview;$('prompt').oninput=resetPreview;
+for(const button of document.querySelectorAll('[data-prompt]'))button.onclick=()=>{$('mode').value='prompt';$('prompt').value=button.dataset.prompt;resetPreview();$('prompt').focus();};
+chrome.tabs.onActivated.addListener(()=>{resetPreview();if(state.ctx)message('Tab switched. Scan to work on the new page.');});
+actions();
+
+  $('status').textContent='Preview only: edits affect the practice page, not your browser tabs.';
+  $('scan').click();
+}
+if(frame.contentDocument?.getElementById('headline'))start();
+else frame.addEventListener('load',start,{once:true});
+</script></body></html>

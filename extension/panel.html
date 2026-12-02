@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PageForge Local</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><p class="eyebrow">SONAPSE × SUPERMIX INSPIRED</p><h1>PageForge Local</h1><p>Inspect and edit the active page. Nothing leaves Chrome.</p></header>
+<main>
+<section aria-labelledby="target-title">
+<h2 id="target-title">1. Pick a target</h2>
+<button id="scan" type="button">Scan this page</button>
+<label for="filter">Filter elements</label><input id="filter" placeholder="Try h1 or headline" autocomplete="off">
+<label for="target">Element</label><select id="target" aria-describedby="target-help"><option value="">Scan a page first</option></select>
+<p id="target-help" class="hint">Up to 180 elements. Forms and interactive controls are excluded.</p>
+<details><summary>Computed styles</summary><pre id="computed">Select an element.</pre></details>
+</section>
+<section aria-labelledby="instruction-title">
+<h2 id="instruction-title">2. Describe the edit</h2>
+<label for="mode">Input mode</label><select id="mode"><option value="prompt">Prompt (local model)</option><option value="css">CSS declarations</option></select>
+<label for="prompt">Request</label><textarea id="prompt" rows="3" maxlength="640" placeholder="Rename the heading to &quot;Hello&quot;"></textarea>
+<div class="examples" aria-label="Examples">
+<button type="button" data-prompt='rename heading to "Hello"'>Text</button>
+<button type="button" data-prompt="turn headline purple">Colour</button>
+<button type="button" data-prompt='insert a paragraph "Welcome"'>Add</button>
+<button type="button" data-prompt="hide this section">Hide</button>
+<button type="button" data-prompt="move up">Move</button>
+</div>
+<button id="preview" type="button">Preview change</button>
+</section>
+<section aria-labelledby="review-title">
+<h2 id="review-title">3. Review and apply</h2>
+<pre id="preview-data">No staged change.</pre>
+<div class="bar"><button id="apply" type="button" disabled>Apply</button><button id="undo" type="button" disabled>Undo</button><button id="export" type="button" disabled>Export JSON</button></div>
+<p id="status" role="status" aria-live="polite">Open a supported page and click the extension icon.</p>
+</section>
+</main>
+<footer>Offline • local preview edits only • refresh to discard changes</footer>
+<script type="module" src="panel.mjs"></script>
+</body></html>

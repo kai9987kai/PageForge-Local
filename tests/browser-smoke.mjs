@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {cpSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PAGEFORGE_PLAYWRIGHT||'playwright-core');
+const fixture=readFileSync(new URL('../demo/index.html',import.meta.url),'utf8');
+const server=createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end(fixture);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+const scratch=mkdtempSync(join(tmpdir(),'pageforge-browser-'));
+const extension=join(scratch,'extension');
+cpSync(new URL('../extension',import.meta.url),extension,{recursive:true});
+const manifestFile=join(extension,'manifest.json');
+const manifest=JSON.parse(readFileSync(manifestFile));
+assert.deepEqual(manifest.permissions,['activeTab','scripting','sidePanel']);
+assert.equal(manifest.host_permissions,undefined);
+// Only the temporary fixture copy is granted localhost for automation.
+// Playwright cannot click Chrome's toolbar to grant activeTab headlessly.
+manifest.host_permissions=['http://127.0.0.1/*'];
+writeFileSync(manifestFile,JSON.stringify(manifest));
+let context;
+try{
+ context=await chromium.launchPersistentContext(join(scratch,'profile'),{executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',channel:'chromium',headless:true,args:['--disable-extensions-except='+extension,'--load-extension='+extension]});
+ const worker=context.serviceWorkers()[0]||await context.waitForEvent('serviceworker');
+ const id=new URL(worker.url()).hostname;
+ const panel=await context.newPage();await panel.goto('chrome-extension://'+id+'/panel.html');
+ const target=await context.newPage();await target.goto(base);
+ await target.bringToFront();
+ const status=async(pattern)=>assert.match(await panel.locator('#status').textContent(),pattern);
+ const doPreview=async(value)=>{
+   await panel.locator('#prompt').fill(value);
+   await panel.locator('#preview').click();
+   await panel.waitForFunction(()=>document.querySelector('#status').textContent.includes('Preview ready'));
+ };
+ await panel.locator('#scan').click();
+ await panel.waitForFunction(()=>document.querySelectorAll('#target option').length>2);
+ const options=await panel.locator('#target option').allTextContents();
+ assert(!options.some(x=>x.includes('Excluded')));
+ const h=await panel.locator('#target option').filter({hasText:'A page you can reshape'}).getAttribute('value');
+ await panel.locator('#target').selectOption(h);
+ await panel.waitForFunction(()=>document.querySelector('#computed').textContent.includes('font-size'));
+ await doPreview('rename heading to "A local edit"');
+ assert.equal(await target.locator('h1').textContent(),'A page you can reshape');
+ await panel.locator('#apply').click(); await target.waitForFunction(()=>document.querySelector('h1').textContent==='A local edit');
+ await panel.locator('#undo').click(); await target.waitForFunction(()=>document.querySelector('h1').textContent==='A page you can reshape');
+ await doPreview('turn headline purple');
+ await panel.locator('#apply').click();await target.waitForFunction(()=>document.querySelector('h1').style.color==='purple');
+ await panel.locator('#undo').click();await target.waitForFunction(()=>document.querySelector('h1').style.color==='');
+ await doPreview('insert a paragraph "<script>literal</script>"');
+ await panel.locator('#apply').click();
+ await target.waitForFunction(()=>document.querySelector('h1 + p').textContent==='<script>literal</script>');
+ assert.equal(await target.locator('script').count(),0);
+ await panel.locator('#undo').click();await target.waitForFunction(()=>document.querySelector('h1 + p').id==='intro');
+ await doPreview('hide this section');
+ await target.goto(base+'/different-document');
+ await panel.locator('#apply').click();
+ await panel.waitForFunction(()=>document.querySelector('#status').classList.contains('bad'));
+ assert.equal(await target.locator('h1').evaluate(e=>e.style.display),'');
+ console.log('Chromium smoke passed: actual extension scan, computed styles, preview, text/style/insertion, undo, form exclusion, stale document rejection.');
+}finally{await context?.close();await new Promise(r=>server.close(r));rmSync(scratch,{force:true,recursive:true});}
