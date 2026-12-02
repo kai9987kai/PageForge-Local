@@ -13,7 +13,7 @@ button:is(:hover,:focus-visible){border-color:var(--accent)} button:disabled{opa
 pre{background:#0c141a;padding:8px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.77rem}
 .hint,footer{font-size:.78rem;color:var(--ink)} #status{min-height:2lh;font-size:.85rem} #status.bad{color:#ffb9b0}
 
-.demo-layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);min-height:100vh}.demo-layout iframe{display:block;width:100%;height:100%;min-height:650px;border:0;background:white}.preview-label{display:block;margin:12px 16px;color:#9bf0d1;font-weight:650}@media(max-width:650px){.demo-layout{display:flex;flex-direction:column}.demo-layout iframe{height:450px;min-height:450px;order:-1}}</style><body><div class="demo-layout"><div><strong class="preview-label">Interactive preview · practice page only</strong>
+.demo-layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);min-height:100vh}.demo-layout iframe{display:block;width:100%;height:100%;min-height:650px;border:0;background:white}.preview-label{display:block;margin:12px 16px;color:#9bf0d1;font-weight:650}@media(max-width:650px){.demo-layout{display:flex;flex-direction:column}.demo-layout iframe{height:310px;min-height:310px}}</style><body><div class="demo-layout"><div><strong class="preview-label">Interactive preview · practice page only</strong>
 <header><p class="eyebrow">SONAPSE × SUPERMIX INSPIRED</p><h1>PageForge Local</h1><p>Inspect and edit the active page. Nothing leaves Chrome.</p></header>
 <main>
 <section aria-labelledby="target-title">
@@ -248,11 +248,12 @@ function createBridge(doc,win){
 const frame=document.querySelector('iframe');
 function start(){
   const fixtureBridge=createBridge(frame.contentDocument,frame.contentWindow);
-  globalThis.chrome={tabs:{query:async()=>[{id:1}],onActivated:{addListener:()=>{}}},scripting:{executeScript:async({files,args})=>{
+  const fixtureChrome={tabs:{query:async()=>[{id:1}],onActivated:{addListener:()=>{}}},scripting:{executeScript:async({files,args})=>{
     if(files)return [{documentId:'sandbox'}];
     try{return [{documentId:'sandbox',result:{ok:true,data:fixtureBridge(...args)}}];}
     catch(e){return [{documentId:'sandbox',result:{ok:false,error:e.message}}];}
   }}};
+  const chrome=fixtureChrome;
   const $=id=>document.getElementById(id);
 const state={ctx:null,targets:[],target:'',pending:null,last:null,undo:0,busy:false};
 const message=(s,bad=false)=>{$('status').textContent=s;$('status').classList.toggle('bad',bad);};
@@ -349,7 +350,15 @@ chrome.tabs.onActivated.addListener(()=>{resetPreview();if(state.ctx)message('Ta
 actions();
 
   $('status').textContent='Preview only: edits affect the practice page, not your browser tabs.';
-  $('scan').click();
+  run(scan)().then(async()=>{
+    const start=state.targets.find(e=>e.tag==='h1');
+    if(!start)return;
+    state.target=start.id;
+    renderTargets();
+    await inspect();
+    $('prompt').value='rename heading to "Hello from PageForge"';
+    message('Example ready. Tap Preview change, then Apply. Undo restores the original.');
+  }).catch(e=>message(err(e),true));
 }
 if(frame.contentDocument?.getElementById('headline'))start();
 else frame.addEventListener('load',start,{once:true});
