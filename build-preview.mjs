@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 const take=p=>readFileSync(new URL(p,import.meta.url),'utf8');
-const plain=s=>s.replace(/^import .*?;\n/gm,'').replace(/^export /gm,'');
+const plain=s=>s.replace(/^import .*?;\r?\n/gm,'').replace(/^export /gm,'');
 const escape=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const panel=take('extension/panel.html').split('<body>')[1].split('<script')[0];
 const mount=`
@@ -15,7 +15,7 @@ function start(){
   const chrome=fixtureChrome;
   ${plain(take('extension/panel.mjs'))}
   $('status').textContent='Preview only: edits affect the practice page, not your browser tabs.';
-  run(scan)().then(async()=>{
+  initialScan.then(async()=>{
     const start=state.targets.find(e=>e.tag==='h1');
     if(!start)return;
     state.target=start.id;

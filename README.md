@@ -7,7 +7,7 @@ A self-contained Chrome side panel for previewing and applying local HTML and CS
 1. Extract the ZIP to a normal folder.
 2. In Chrome, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
 3. Select the extracted **extension** folder (the one containing `manifest.json`).
-4. Visit a page you want to inspect, click **PageForge Local** from the Chrome toolbar, and select **Scan this page**.
+4. Visit a page you want to inspect, click **PageForge Local** from the Chrome toolbar, to scan automatically. If the panel is already open after switching tabs, click the toolbar icon on the new tab and then **Scan this page**. Scanning clears the previous filter.
 
 For the supplied practice page, run `python -m http.server 8786 --bind 127.0.0.1` from the extracted `demo` folder and visit `http://127.0.0.1:8786`. Alternatively, open `demo/index.html` directly and explicitly enable **Allow access to file URLs** for PageForge in Chrome if required. Desktop Chrome extensions cannot be installed in Chrome on iPhone.
 

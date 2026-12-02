@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PageForge Local",
   "description": "Offline, preview-first HTML and CSS editing for the active tab.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "sidePanel"],
   "action": {"default_title": "Open PageForge Local"},

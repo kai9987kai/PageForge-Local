@@ -28,12 +28,14 @@ async function page(action,payload,ctx){
 function renderTargets(){
   const f=$('filter').value.toLowerCase().trim();
   const items=state.targets.filter(x=>(x.tag+' '+x.label).toLowerCase().includes(f));
-  const list=$('target');list.replaceChildren(new Option(items.length?'Choose an element':'No matching elements',''));
+  const empty=!state.ctx?'Scan a page first':state.targets.length?'Clear the filter to see elements':'No editable elements found';
+  const list=$('target');list.replaceChildren(new Option(items.length?'Choose an element':empty,''));
   for(const e of items)list.add(new Option('<'+e.tag+'> '+e.label,e.id));
   if(items.some(x=>x.id===state.target))list.value=state.target;else if(state.target){state.target='';resetPreview();}
 }
 async function scan(){
   resetPreview();state.last=null;$('computed').textContent='Select an element.';
+  $('filter').value='';
   const old=state.ctx;
   state.ctx=null; state.undo=0; state.targets=[];
   try{
@@ -91,5 +93,5 @@ $('scan').onclick=run(scan);$('preview').onclick=run(preview);$('apply').onclick
 $('target').onchange=run(async()=>{state.target=$('target').value;resetPreview();await inspect();});
 $('filter').oninput=renderTargets;$('mode').onchange=resetPreview;$('prompt').oninput=resetPreview;
 for(const button of document.querySelectorAll('[data-prompt]'))button.onclick=()=>{$('mode').value='prompt';$('prompt').value=button.dataset.prompt;resetPreview();$('prompt').focus();};
-chrome.tabs.onActivated.addListener(()=>{resetPreview();if(state.ctx)message('Tab switched. Scan to work on the new page.');});
-actions();
+chrome.tabs.onActivated.addListener(()=>{resetPreview();if(state.ctx)message('Tab switched. Click the PageForge toolbar icon on this tab, then scan.');});
+const initialScan=run(scan)();

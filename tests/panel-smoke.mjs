@@ -25,7 +25,13 @@ Object.assign(globalThis,{document:ui.window.document,Option:ui.window.Option,ch
 await import('../extension/panel.mjs');
 const $=id=>document.getElementById(id);
 const tick=()=>delay(0);
+await tick();
+assert($('target').options.length>2,'Opening the panel scans the tab by default');
+$('filter').value='not on this site';
+$('filter').dispatchEvent(new ui.window.Event('input'));
+assert.match($('target').options[0].text,/Clear the filter/);
 $('scan').click();await tick();
+assert.equal($('filter').value,'');
 assert($('target').options.length>2);
 $('target').value=[...$('target').options].find(x=>x.text.includes('A page you can reshape')).value;
 $('target').dispatchEvent(new ui.window.Event('change'));await tick();
